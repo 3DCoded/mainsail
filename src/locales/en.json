@@ -97,7 +97,7 @@
                     "KlipperFirmwareRestart": "Restarting the Klipper Firmware will cause the current print to fail!",
                     "KlipperRestart": "Restarting Klipper will cause the current print to fail!",
                     "KlipperStop": "Stopping Klipper will cause the current print to fail!",
-                    "ServiceRestart": "Restarting this service may cause the current print to fail!",
+                    "ServiceRestart": "Restarting {service} may cause the current print to fail!",
                     "ServiceStart": "Starting this service may cause the current print to fail!",
                     "ServiceStop": "Stopping this service may cause the current print to fail!"
                 },

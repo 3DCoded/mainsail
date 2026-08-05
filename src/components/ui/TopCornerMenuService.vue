@@ -19,18 +19,10 @@
                 <v-icon small>{{ mdiStop }}</v-icon>
             </v-btn>
         </v-list-item-action>
-        <confirmation-dialog
-            v-model="showRestartDialog"
-            :title="dialogRestartTitle"
-            :text="dialogRestartDescription"
-            :action-button-text="$t('App.TopCornerMenu.Restart')"
-            @action="serviceRestart" />
-        <confirmation-dialog
-            v-model="showStopDialog"
-            :title="dialogStopTitle"
-            :text="dialogStopDescription"
-            :action-button-text="$t('App.TopCornerMenu.Stop')"
-            @action="serviceStop" />
+        <confirmation-dialog v-model="showRestartDialog" :title="dialogRestartTitle" :text="dialogRestartDescription"
+            :action-button-text="$t('App.TopCornerMenu.Restart')" @action="serviceRestart" />
+        <confirmation-dialog v-model="showStopDialog" :title="dialogStopTitle" :text="dialogStopDescription"
+            :action-button-text="$t('App.TopCornerMenu.Stop')" @action="serviceStop" />
     </v-list-item>
 </template>
 <script lang="ts">
@@ -90,7 +82,7 @@ export default class TopCornerMenuService extends Mixins(BaseMixin, ServiceMixin
         if (this.service === this.klipperInstance)
             return this.$t('App.TopCornerMenu.ConfirmationDialog.Description.KlipperRestart')
 
-        return this.$t('App.TopCornerMenu.ConfirmationDialog.Description.ServiceRestart')
+        return this.$t('App.TopCornerMenu.ConfirmationDialog.Description.ServiceRestart', { service: this.name })
     }
 
     get dialogStopDescription() {
